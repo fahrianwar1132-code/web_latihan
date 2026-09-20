@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jadwal Olahraga 1 Minggu</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="header-icon">🏃</div>
+
+            <div>
+                <h1>JADWAL OLAHRAGA 1 MINGGU</h1>
+                <p>Jadwal latihan sederhana di rumah</p>
+            </div>
+        </header>
+
+
+        <!-- PROGRESS -->
+        <section class="progress-box">
+
+            <div class="progress-title">
+                <span>📊 Progress Minggu Ini</span>
+                <strong id="progressText">0%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <p id="progressDetail">
+                0 latihan selesai dari 0
+            </p>
+
+        </section>
+
+
+        <!-- SENIN -->
+        <div class="day-card green">
+
+            <div class="day-header">
+                <h2>Senin</h2>
+                <span>💪 Dada + Triceps</span>
+            </div>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Push-up 3 × 8–15
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Incline Push-up 3 × 10
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Plank 3 × 30–45 detik
+            </label>
+
+        </div>
+
+
+        <!-- SELASA -->
+        <div class="day-card purple">
+
+            <div class="day-header">
+                <h2>Selasa</h2>
+                <span>🦵 Kaki</span>
+            </div>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Squat 3 × 12–15
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Lunges 3 × 8/kaki
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Glute Bridge 3 × 15
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Calf Raises 3 × 15
+            </label>
+
+        </div>
+
+
+        <!-- RABU -->
+        <div class="day-card red">
+
+            <div class="day-header">
+                <h2>Rabu</h2>
+                <span>🌿 Pemulihan</span>
+            </div>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Jalan santai 20–30 menit
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Stretching 10 menit
+            </label>
+
+            <div class="info">
+                Hari pemulihan untuk membantu tubuh tetap aktif tanpa latihan berat.
+            </div>
+
+        </div>
+
+
+        <!-- KAMIS -->
+        <div class="day-card purple">
+
+            <div class="day-header">
+                <h2>Kamis</h2>
+                <span>🏋️ Punggung + Core</span>
+            </div>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Superman 3 × 10–15
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Bird-dog 3 × 10/sisi
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Plank 3 × 30–45 detik
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Push-up 2 × 8–12
+            </label>
+
+        </div>
+
+
+        <!-- JUMAT -->
+        <div class="day-card red">
+
+            <div class="day-header">
+                <h2>Jumat</h2>
+                <span>🔥 Full Body</span>
+            </div>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Squat 3 × 15
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Push-up 3 × 8–15
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Glute Bridge 3 × 15
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Mountain Climber 3 × 20
+            </label>
+
+        </div>
+
+
+        <!-- SABTU -->
+        <div class="day-card green">
+
+            <div class="day-header">
+                <h2>Sabtu</h2>
+                <span>🚴 Aktivitas Ringan</span>
+            </div>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Skipping / Lompat tali 20–30 menit
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Jalan cepat / Bersepeda 20–30 menit
+            </label>
+
+        </div>
+
+
+        <!-- MINGGU -->
+        <div class="day-card black">
+
+            <div class="day-header">
+                <h2>Minggu</h2>
+                <span>😴 Istirahat</span>
+            </div>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Tidur cukup
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Istirahat otot
+            </label>
+
+            <label>
+                <input type="checkbox" class="exercise">
+                Pemulihan
+            </label>
+
+        </div>
+
+
+        <!-- TIPS -->
+        <section class="tips">
+
+            <h2>💡 Tips</h2>
+
+            <ul>
+                <li>✓ Lakukan pemanasan sebelum latihan.</li>
+                <li>✓ Gunakan teknik gerakan yang benar.</li>
+                <li>✓ Berhenti jika terasa sakit atau tidak nyaman.</li>
+                <li>✓ Istirahat jika tubuh membutuhkannya.</li>
+                <li>✓ Lakukan secara konsisten.</li>
+            </ul>
+
+        </section>
+
+
+        <!-- SUPPORT -->
+        <section class="support">
+
+            <h2>🌱 Untuk Mendukung Tubuh Tetap Sehat</h2>
+
+            <div class="support-grid">
+
+                <div>
+                    <span>😴</span>
+                    <h3>Tidur Cukup</h3>
+                    <p>Usahakan tidur yang cukup setiap malam.</p>
+                </div>
+
+                <div>
+                    <span>🍗</span>
+                    <h3>Makan Bergizi</h3>
+                    <p>Konsumsi makanan beragam dan bergizi.</p>
+                </div>
+
+                <div>
+                    <span>💧</span>
+                    <h3>Minum Air</h3>
+                    <p>Minum air secara teratur sepanjang hari.</p>
+                </div>
+
+                <div>
+                    <span>🧍</span>
+                    <h3>Jaga Postur</h3>
+                    <p>Biasakan posisi duduk dan berdiri yang nyaman.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUTTON -->
+        <button id="resetBtn">
+            🔄 Reset Jadwal Minggu Ini
+        </button>
+
+
+        <footer>
+            ⭐ Tetap aktif, jaga kesehatan, dan nikmati prosesnya!
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
