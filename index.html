@@ -3,10 +3,629 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Jadwal Olahraga 1 Minggu</title>
 
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f1f3f5;
+            color: #111827;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* HEADER */
+        header {
+            background: #111827;
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header-icon {
+            font-size: 60px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #d1d5db;
+        }
+
+        /* PROGRESS & API (NYALA API OLAHRAGA) */
+        .progress-box {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+        }
+
+        .progress-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .progress-title strong {
+            color: #7c3aed;
+        }
+
+        .flame-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .flame-badge.alive {
+            background: #ffedd5;
+            color: #c2410c;
+            border: 1px solid #fb923c;
+            box-shadow: 0 0 14px rgba(249, 115, 22, 0.35);
+        }
+
+        .flame-badge.dead {
+            background: #e5e7eb;
+            color: #4b5563;
+            border: 1px solid #d1d5db;
+        }
+
+        .flame-icon {
+            font-size: 20px;
+            display: inline-block;
+        }
+
+        .flame-badge.alive .flame-icon {
+            animation: flicker 1.1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-3deg); }
+            100% { transform: scale(1.15) rotate(3deg); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 18px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #progressFill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                #16a34a,
+                #7c3aed,
+                #ef4444
+            );
+            transition: .4s;
+        }
+
+        .progress-box p {
+            margin-top: 10px;
+            color: #6b7280;
+        }
+
+        /* KALENDER API */
+        .calendar-box {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+        }
+
+        .calendar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .calendar-top h2 {
+            font-size: 19px;
+            color: #111827;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .month-btn {
+            background: #f3f4f6;
+            color: #111827;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .month-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .month-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #7c3aed;
+            min-width: 115px;
+            text-align: center;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .calendar-weekdays div {
+            font-size: 11px;
+            font-weight: bold;
+            color: #6b7280;
+            padding: 4px 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .cal-empty {
+            min-height: 54px;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .cal-day {
+            min-height: 54px;
+            border-radius: 10px;
+            padding: 5px 3px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .cal-day.alive {
+            background: #fff7ed;
+            border-color: #fb923c;
+        }
+
+        .cal-day.dead {
+            background: #f9fafb;
+            color: #6b7280;
+        }
+
+        .cal-day.today {
+            outline: 2px solid #7c3aed;
+            outline-offset: -1px;
+        }
+
+        .cal-num {
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .cal-flame {
+            font-size: 16px;
+            line-height: 1.1;
+        }
+
+        .cal-day.alive .cal-flame {
+            animation: flicker 1.1s infinite alternate;
+        }
+
+        .calendar-legend {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #6b7280;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        /* DAY CARD */
+        .day-card {
+            background: white;
+            border-radius: 18px;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 5px 12px rgba(0,0,0,.06);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .day-header h2 {
+            text-transform: uppercase;
+        }
+
+        .day-header span {
+            font-weight: bold;
+        }
+
+        /* COLORS */
+        .green {
+            border-color: #16a34a;
+        }
+
+        .green .day-header h2 {
+            color: #16a34a;
+        }
+
+        .purple {
+            border-color: #7c3aed;
+        }
+
+        .purple .day-header h2 {
+            color: #7c3aed;
+        }
+
+        .red {
+            border-color: #ef4444;
+        }
+
+        .red .day-header h2 {
+            color: #ef4444;
+        }
+
+        .black {
+            border-color: #111827;
+        }
+
+        .black .day-header h2 {
+            color: #111827;
+        }
+
+        /* CHECKBOX */
+        label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        label:hover {
+            transform: translateX(3px);
+        }
+
+        input[type="checkbox"] {
+            width: 21px;
+            height: 21px;
+            accent-color: #16a34a;
+            cursor: pointer;
+        }
+
+        /* SELESAI */
+        label.done {
+            background: #dcfce7;
+            color: #166534;
+            text-decoration: line-through;
+        }
+
+        /* INFO */
+        .info {
+            background: #fef2f2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        /* DATABASE / RIWAYAT HASIL OLAHRAGA */
+        .history-box {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .history-header h2 {
+            color: #111827;
+        }
+
+        .yesterday-highlight {
+            background: #eef2ff;
+            border-left: 6px solid #7c3aed;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .yesterday-highlight h3 {
+            color: #5b21b6;
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        .yesterday-highlight p {
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .history-item {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .history-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .history-date {
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .history-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .history-exercises {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        .empty-history {
+            text-align: center;
+            color: #6b7280;
+            padding: 18px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        /* TIPS */
+        .tips {
+            background: #111827;
+            color: white;
+            padding: 22px;
+            border-radius: 18px;
+            margin-top: 20px;
+        }
+
+        .tips h2 {
+            margin-bottom: 15px;
+            color: #facc15;
+        }
+
+        .tips li {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        /* SUPPORT */
+        .support {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-top: 20px;
+        }
+
+        .support h2 {
+            color: #7c3aed;
+            margin-bottom: 20px;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .support-grid div {
+            text-align: center;
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 15px;
+        }
+
+        .support-grid span {
+            font-size: 35px;
+        }
+
+        .support-grid h3 {
+            margin: 8px 0;
+        }
+
+        .support-grid p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* BUTTONS */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        #saveHistoryBtn {
+            background: #16a34a;
+        }
+
+        #saveHistoryBtn:hover {
+            background: #15803d;
+        }
+
+        #resetBtn {
+            background: #ef4444;
+        }
+
+        #resetBtn:hover {
+            background: #dc2626;
+        }
+
+        .clear-history-btn {
+            background: #6b7280;
+            padding: 8px 14px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .clear-history-btn:hover {
+            background: #4b5563;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: #111827;
+            color: white;
+            border-radius: 15px;
+        }
+
+        /* HP */
+        @media (max-width: 700px) {
+            body {
+                padding: 10px;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            .header-icon {
+                font-size: 40px;
+            }
+
+            .day-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .calendar-grid,
+            .calendar-weekdays {
+                gap: 4px;
+            }
+
+            .cal-day,
+            .cal-empty {
+                min-height: 46px;
+            }
+
+            .cal-flame {
+                font-size: 14px;
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -23,13 +642,14 @@
             </div>
         </header>
 
-
-        <!-- PROGRESS -->
+        <!-- PROGRESS + NYALA API -->
         <section class="progress-box">
-
             <div class="progress-title">
-                <span>📊 Progress Minggu Ini</span>
-                <strong id="progressText">0%</strong>
+                <span>📊 Progress Minggu Ini • <strong id="progressText">0%</strong></span>
+                <div id="flameIndicator" class="flame-badge dead">
+                    <span class="flame-icon" id="flameIcon">💨</span>
+                    <span id="flameLabel">Api Mati (Belum Ada Latihan Selesai)</span>
+                </div>
             </div>
 
             <div class="progress-bar">
@@ -39,13 +659,40 @@
             <p id="progressDetail">
                 0 latihan selesai dari 0
             </p>
-
         </section>
 
+        <!-- KALENDER API -->
+        <section class="calendar-box">
+            <div class="calendar-top">
+                <h2>🗓️ Kalender Api Olahraga</h2>
+                <div class="calendar-nav">
+                    <button type="button" class="month-btn" id="prevMonthBtn">◀</button>
+                    <span class="month-label" id="monthLabel">-</span>
+                    <button type="button" class="month-btn" id="nextMonthBtn">▶</button>
+                </div>
+            </div>
+
+            <div class="calendar-weekdays">
+                <div>SEN</div>
+                <div>SEL</div>
+                <div>RAB</div>
+                <div>KAM</div>
+                <div>JUM</div>
+                <div>SAB</div>
+                <div>MIN</div>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+            <div class="calendar-legend">
+                <span>🔥 = Ada latihan selesai</span>
+                <span>💨 = Belum / tidak ada latihan</span>
+                <span>Ungu = Hari ini</span>
+            </div>
+        </section>
 
         <!-- SENIN -->
         <div class="day-card green">
-
             <div class="day-header">
                 <h2>Senin</h2>
                 <span>💪 Dada + Triceps</span>
@@ -65,13 +712,10 @@
                 <input type="checkbox" class="exercise">
                 Plank 3 × 30–45 detik
             </label>
-
         </div>
-
 
         <!-- SELASA -->
         <div class="day-card purple">
-
             <div class="day-header">
                 <h2>Selasa</h2>
                 <span>🦵 Kaki</span>
@@ -96,13 +740,10 @@
                 <input type="checkbox" class="exercise">
                 Calf Raises 3 × 15
             </label>
-
         </div>
-
 
         <!-- RABU -->
         <div class="day-card red">
-
             <div class="day-header">
                 <h2>Rabu</h2>
                 <span>🌿 Pemulihan</span>
@@ -121,13 +762,10 @@
             <div class="info">
                 Hari pemulihan untuk membantu tubuh tetap aktif tanpa latihan berat.
             </div>
-
         </div>
-
 
         <!-- KAMIS -->
         <div class="day-card purple">
-
             <div class="day-header">
                 <h2>Kamis</h2>
                 <span>🏋️ Punggung + Core</span>
@@ -152,13 +790,10 @@
                 <input type="checkbox" class="exercise">
                 Push-up 2 × 8–12
             </label>
-
         </div>
-
 
         <!-- JUMAT -->
         <div class="day-card red">
-
             <div class="day-header">
                 <h2>Jumat</h2>
                 <span>🔥 Full Body</span>
@@ -183,13 +818,10 @@
                 <input type="checkbox" class="exercise">
                 Mountain Climber 3 × 20
             </label>
-
         </div>
-
 
         <!-- SABTU -->
         <div class="day-card green">
-
             <div class="day-header">
                 <h2>Sabtu</h2>
                 <span>🚴 Aktivitas Ringan</span>
@@ -204,13 +836,10 @@
                 <input type="checkbox" class="exercise">
                 Jalan cepat / Bersepeda 20–30 menit
             </label>
-
         </div>
-
 
         <!-- MINGGU -->
         <div class="day-card black">
-
             <div class="day-header">
                 <h2>Minggu</h2>
                 <span>😴 Istirahat</span>
@@ -230,15 +859,38 @@
                 <input type="checkbox" class="exercise">
                 Pemulihan
             </label>
-
         </div>
 
+        <!-- ACTION BUTTONS -->
+        <div class="action-buttons">
+            <button id="saveHistoryBtn">
+                💾 Simpan Hasil Hari Ini ke Database
+            </button>
+            <button id="resetBtn">
+                🔄 Reset Jadwal Minggu Ini
+            </button>
+        </div>
+
+        <!-- DATABASE HASIL OLAHRAGA -->
+        <section class="history-box">
+            <div class="history-header">
+                <h2>🗄️ Hasil Olahraga</h2>
+                <button class="clear-history-btn" id="clearHistoryBtn">
+                    Hapus Riwayat
+                </button>
+            </div>
+
+            <div class="yesterday-highlight" id="yesterdayBox">
+                <h3>📅 Hasil Olahraga Kemarin</h3>
+                <p id="yesterdaySummary">Belum ada catatan hasil olahraga kemarin.</p>
+            </div>
+
+            <div class="history-list" id="historyList"></div>
+        </section>
 
         <!-- TIPS -->
         <section class="tips">
-
             <h2>💡 Tips</h2>
-
             <ul>
                 <li>✓ Lakukan pemanasan sebelum latihan.</li>
                 <li>✓ Gunakan teknik gerakan yang benar.</li>
@@ -246,17 +898,13 @@
                 <li>✓ Istirahat jika tubuh membutuhkannya.</li>
                 <li>✓ Lakukan secara konsisten.</li>
             </ul>
-
         </section>
-
 
         <!-- SUPPORT -->
         <section class="support">
-
             <h2>🌱 Untuk Mendukung Tubuh Tetap Sehat</h2>
 
             <div class="support-grid">
-
                 <div>
                     <span>😴</span>
                     <h3>Tidur Cukup</h3>
@@ -280,17 +928,8 @@
                     <h3>Jaga Postur</h3>
                     <p>Biasakan posisi duduk dan berdiri yang nyaman.</p>
                 </div>
-
             </div>
-
         </section>
-
-
-        <!-- BUTTON -->
-        <button id="resetBtn">
-            🔄 Reset Jadwal Minggu Ini
-        </button>
-
 
         <footer>
             ⭐ Tetap aktif, jaga kesehatan, dan nikmati prosesnya!
@@ -298,8 +937,354 @@
 
     </div>
 
+    <script>
+        const exercises = document.querySelectorAll(".exercise");
+        const progressFill = document.getElementById("progressFill");
+        const progressText = document.getElementById("progressText");
+        const progressDetail = document.getElementById("progressDetail");
+        const flameIndicator = document.getElementById("flameIndicator");
+        const flameIcon = document.getElementById("flameIcon");
+        const flameLabel = document.getElementById("flameLabel");
+        const calendarGrid = document.getElementById("calendarGrid");
+        const monthLabel = document.getElementById("monthLabel");
+        const prevMonthBtn = document.getElementById("prevMonthBtn");
+        const nextMonthBtn = document.getElementById("nextMonthBtn");
+        const saveHistoryBtn = document.getElementById("saveHistoryBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+        const yesterdaySummary = document.getElementById("yesterdaySummary");
+        const historyList = document.getElementById("historyList");
 
-    <script src="script.js"></script>
+        const HISTORY_KEY = "workout_history_db_v1";
+
+        const nowDate = new Date();
+        let viewYear = nowDate.getFullYear();
+        let viewMonth = nowDate.getMonth(); // 0-11
+
+        function updateFlameStatus(completedCount) {
+            if (completedCount > 0) {
+                flameIndicator.className = "flame-badge alive";
+                flameIcon.textContent = "🔥";
+                flameLabel.textContent = `Api Menyala (${completedCount} latihan selesai)`;
+            } else {
+                flameIndicator.className = "flame-badge dead";
+                flameIcon.textContent = "💨";
+                flameLabel.textContent = "Api Mati (Belum Ada Latihan Selesai)";
+            }
+        }
+
+        // Format tanggal lokal YYYY-MM-DD
+        function formatDateKey(dateObj) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const day = String(dateObj.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+
+        function parseDateKey(dateStr) {
+            const [year, month, day] = dateStr.split("-").map(Number);
+            return new Date(year, month - 1, day);
+        }
+
+        // Format tanggal tampil bahasa Indonesia
+        function formatDisplayDate(dateStr) {
+            const dateObj = parseDateKey(dateStr);
+            return dateObj.toLocaleDateString("id-ID", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        // Ambil data database riwayat dari localStorage
+        function getHistoryDB() {
+            try {
+                const raw = localStorage.getItem(HISTORY_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        // Simpan data database riwayat ke localStorage
+        function saveHistoryDB(records) {
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(records));
+        }
+
+        // Render kalender bulanan dengan indikator api per tanggal
+        function renderCalendar() {
+            const records = getHistoryDB();
+            const todayKey = formatDateKey(new Date());
+            const currentCheckedCount = Array.from(exercises).filter((cb) => cb.checked).length;
+
+            const statusByDate = {};
+            records.forEach((item) => {
+                statusByDate[item.date] = item.completedCount > 0;
+            });
+
+            if (currentCheckedCount > 0) {
+                statusByDate[todayKey] = true;
+            } else if (!(todayKey in statusByDate)) {
+                statusByDate[todayKey] = false;
+            }
+
+            const monthDateObj = new Date(viewYear, viewMonth, 1);
+            monthLabel.textContent = monthDateObj.toLocaleDateString("id-ID", {
+                month: "long",
+                year: "numeric"
+            });
+
+            // Senin = 0, Minggu = 6
+            const firstWeekday = (monthDateObj.getDay() + 6) % 7;
+            const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+            const cells = [];
+
+            for (let i = 0; i < firstWeekday; i++) {
+                cells.push(`<div class="cal-empty"></div>`);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dObj = new Date(viewYear, viewMonth, day);
+                const dateKey = formatDateKey(dObj);
+                const isAlive = Boolean(statusByDate[dateKey]);
+                const isToday = dateKey === todayKey;
+
+                cells.push(`
+                    <div class="cal-day ${isAlive ? "alive" : "dead"} ${isToday ? "today" : ""}" title="${formatDisplayDate(dateKey)} - ${isAlive ? "Api Nyala" : "Api Mati"}">
+                        <span class="cal-num">${day}</span>
+                        <span class="cal-flame">${isAlive ? "🔥" : "💨"}</span>
+                    </div>
+                `);
+            }
+
+            calendarGrid.innerHTML = cells.join("");
+        }
+
+        prevMonthBtn.addEventListener("click", function () {
+            viewMonth--;
+            if (viewMonth < 0) {
+                viewMonth = 11;
+                viewYear--;
+            }
+            renderCalendar();
+        });
+
+        nextMonthBtn.addEventListener("click", function () {
+            viewMonth++;
+            if (viewMonth > 11) {
+                viewMonth = 0;
+                viewYear++;
+            }
+            renderCalendar();
+        });
+
+        // Ambil daftar latihan yang dicentang
+        function getCompletedExercises() {
+            const doneList = [];
+            exercises.forEach((checkbox) => {
+                if (checkbox.checked) {
+                    const card = checkbox.closest(".day-card");
+                    const dayName = card ? card.querySelector("h2").textContent.trim() : "";
+                    const labelText = checkbox.parentElement.textContent.trim();
+                    doneList.push(dayName ? `[${dayName}] ${labelText}` : labelText);
+                }
+            });
+            return doneList;
+        }
+
+        // Rekam hasil latihan ke database
+        function recordWorkoutToDB(customDateKey = null) {
+            const completedList = getCompletedExercises();
+            const total = exercises.length;
+            const completedCount = completedList.length;
+            const percentage = total === 0 ? 0 : Math.round((completedCount / total) * 100);
+            const dateKey = customDateKey || formatDateKey(new Date());
+
+            const records = getHistoryDB();
+            const existingIndex = records.findIndex((item) => item.date === dateKey);
+
+            const entry = {
+                date: dateKey,
+                completedCount,
+                totalCount: total,
+                percentage,
+                exercises: completedList,
+                updatedAt: new Date().toLocaleTimeString("id-ID", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
+            };
+
+            if (existingIndex !== -1) {
+                records[existingIndex] = entry;
+            } else {
+                records.unshift(entry);
+            }
+
+            records.sort((a, b) => b.date.localeCompare(a.date));
+            saveHistoryDB(records);
+            renderHistory();
+            renderCalendar();
+        }
+
+        // Tampilkan hasil olahraga kemarin & semua riwayat
+        function renderHistory() {
+            const records = getHistoryDB();
+            const yesterdayObj = new Date();
+            yesterdayObj.setDate(yesterdayObj.getDate() - 1);
+            const yesterdayKey = formatDateKey(yesterdayObj);
+
+            const yesterdayRecord = records.find((item) => item.date === yesterdayKey);
+
+            if (yesterdayRecord) {
+                const latihanText = yesterdayRecord.exercises.length > 0
+                    ? yesterdayRecord.exercises.join(", ")
+                    : "Tidak ada latihan yang dicentang.";
+
+                yesterdaySummary.innerHTML = `
+                    <strong>${formatDisplayDate(yesterdayRecord.date)}</strong> —
+                    Selesai <strong>${yesterdayRecord.completedCount}/${yesterdayRecord.totalCount}</strong> (${yesterdayRecord.percentage}%)<br>
+                    <span>Latihan: ${latihanText}</span>
+                `;
+            } else {
+                yesterdaySummary.textContent = `Belum ada catatan hasil olahraga kemarin (${formatDisplayDate(yesterdayKey)}).`;
+            }
+
+            if (records.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-history">
+                        Belum ada data di database hasil olahraga. Centang latihan lalu klik <strong>Simpan Hasil Hari Ini ke Database</strong>.
+                    </div>
+                `;
+                return;
+            }
+
+            historyList.innerHTML = records.map((item) => {
+                const isYesterday = item.date === yesterdayKey;
+                const tagKemarin = isYesterday ? " • Kemarin" : "";
+                const detailLatihan = item.exercises.length > 0
+                    ? item.exercises.join(" • ")
+                    : "Belum ada latihan selesai";
+
+                const apiStatusText = item.completedCount > 0 ? "🔥 Api Menyala" : "💨 Api Mati";
+
+                return `
+                    <div class="history-item">
+                        <div class="history-item-top">
+                            <span class="history-date">
+                                ${formatDisplayDate(item.date)}${tagKemarin} • ${apiStatusText}
+                            </span>
+                            <span class="history-badge">
+                                ${item.completedCount}/${item.totalCount} (${item.percentage}%)
+                            </span>
+                        </div>
+                        <div class="history-exercises">
+                            ${detailLatihan}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // ==========================
+        // LOAD DATA CHECKBOX
+        // ==========================
+        exercises.forEach((checkbox, index) => {
+            const saved = localStorage.getItem("exercise_" + index);
+
+            if (saved === "true") {
+                checkbox.checked = true;
+                checkbox.parentElement.classList.add("done");
+            }
+
+            checkbox.addEventListener("change", function () {
+                localStorage.setItem("exercise_" + index, checkbox.checked);
+
+                if (checkbox.checked) {
+                    checkbox.parentElement.classList.add("done");
+                } else {
+                    checkbox.parentElement.classList.remove("done");
+                }
+
+                updateProgress();
+            });
+        });
+
+        // ==========================
+        // UPDATE PROGRESS & API
+        // ==========================
+        function updateProgress() {
+            const total = exercises.length;
+            let completed = 0;
+
+            exercises.forEach((checkbox) => {
+                if (checkbox.checked) {
+                    completed++;
+                }
+            });
+
+            const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            progressFill.style.width = percentage + "%";
+            progressText.textContent = percentage + "%";
+            progressDetail.textContent = completed + " latihan selesai dari " + total;
+            updateFlameStatus(completed);
+            renderCalendar();
+        }
+
+        // ==========================
+        // SIMPAN HASIL KE DATABASE
+        // ==========================
+        saveHistoryBtn.addEventListener("click", function () {
+            recordWorkoutToDB();
+            alert("Hasil olahraga hari ini berhasil disimpan ke database!");
+        });
+
+        // ==========================
+        // RESET JADWAL MINGGU INI
+        // ==========================
+        resetBtn.addEventListener("click", function () {
+            const confirmReset = confirm(
+                "Yakin ingin mereset semua jadwal minggu ini? Progress saat ini akan ikut dicatat ke database sebelum direset."
+            );
+
+            if (!confirmReset) {
+                return;
+            }
+
+            recordWorkoutToDB();
+
+            exercises.forEach((checkbox, index) => {
+                checkbox.checked = false;
+                checkbox.parentElement.classList.remove("done");
+                localStorage.removeItem("exercise_" + index);
+            });
+
+            updateProgress();
+        });
+
+        // ==========================
+        // HAPUS RIWAYAT DATABASE
+        // ==========================
+        clearHistoryBtn.addEventListener("click", function () {
+            const confirmClear = confirm("Yakin ingin menghapus semua riwayat hasil olahraga?");
+            if (!confirmClear) {
+                return;
+            }
+            localStorage.removeItem(HISTORY_KEY);
+            renderHistory();
+            renderCalendar();
+        });
+
+        // ==========================
+        // JALANKAN SAAT WEBSITE DIBUKA
+        // ==========================
+        updateProgress();
+        renderHistory();
+        renderCalendar();
+    </script>
 
 </body>
 </html>
